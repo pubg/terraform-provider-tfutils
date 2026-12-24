@@ -3,12 +3,12 @@
 page_title: "tfutils_http_ready_wait Resource - tfutils"
 subcategory: ""
 description: |-
-  On create, waits until a GET request to url returns status 200, for example until a DNS record and a load balancer route a new endpoint. Apply fails with the last status or error when the create timeout passes. Read makes no request, so plans do not depend on the endpoint; the wait runs again only when url or triggers change. Destroy does nothing.
+  On create, waits until a GET request to url returns status 200, for example until a DNS record and a load balancer route a new endpoint. Every request opens a new connection and may take 10 seconds, and one success is enough. Apply fails with the last result and the number of requests per result when the create timeout passes. Read makes no request, so plans do not depend on the endpoint; the wait runs again only when url or triggers change. Destroy does nothing.
 ---
 
 # tfutils_http_ready_wait (Resource)
 
-On create, waits until a GET request to `url` returns status 200, for example until a DNS record and a load balancer route a new endpoint. Apply fails with the last status or error when the create timeout passes. Read makes no request, so plans do not depend on the endpoint; the wait runs again only when `url` or `triggers` change. Destroy does nothing.
+On create, waits until a GET request to `url` returns status 200, for example until a DNS record and a load balancer route a new endpoint. Every request opens a new connection and may take 10 seconds, and one success is enough. Apply fails with the last result and the number of requests per result when the create timeout passes. Read makes no request, so plans do not depend on the endpoint; the wait runs again only when `url` or `triggers` change. Destroy does nothing.
 
 ## Example Usage
 
