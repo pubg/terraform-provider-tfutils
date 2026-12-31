@@ -106,6 +106,7 @@ Optional:
 - `cluster_ca_certificate` (String) PEM-encoded CA certificate of the API server. The system roots are used when it is not set.
 - `exec` (Block, Optional) Credential plugin that issues the bearer token, in the same shape as the block of the `hashicorp/kubernetes` provider. Conflicts with `token`. The token is cached in the provider process and the command runs again only when the token expires or the API server answers 401, so an apply can outlive one token. The command runs where Terraform runs and must be installed there. (see [below for nested schema](#nestedblock--kubernetes--exec))
 - `host` (String) URL of the API server, for example `https://ABCD.gr7.ap-northeast-2.eks.amazonaws.com`. Required in the block.
+- `proxy_url` (String, Sensitive) URL of the proxy to the API server, for example `https://user:password@proxy.example.com`. Only requests to the API server use it. The certificate of an `https` proxy is verified with `cluster_ca_certificate`, so add its CA certificate there. The `HTTPS_PROXY` and `NO_PROXY` environment variables apply when it is not set.
 - `token` (String, Sensitive) Bearer token. When it is a JWT, the resources fail as soon as its `exp` passes instead of waiting for the timeout. Conflicts with `exec`.
 
 <a id="nestedblock--kubernetes--exec"></a>

@@ -1,2 +1,2 @@
 ## Changelog   
-* 226e2b918a431ac9f2e1f17497b94125a8abb613 fix(deps): update Go modules for security fixes (!8)
+* 131d7c4c581a09cac1ebf6fac426bc632ae82e10 feat: [PDO-1442] provider kubernetes block에 proxy_url 추가 (!9)
